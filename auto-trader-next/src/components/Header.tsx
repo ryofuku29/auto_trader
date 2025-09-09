@@ -1,6 +1,8 @@
+import { useUser } from "../../hooks/useUser";
 import styles from "../app/page.module.css";
 
 export default function Header() {
+  const { user } = useUser(1);
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
@@ -28,6 +30,11 @@ export default function Header() {
             </a>
             <a className="nav-link" href="/profits">
               profit
+            </a>
+          </div>
+          <div className="navbar-nav ms-auto">
+            <a className="nav-link ms-auto" href="/mypage">
+              {user?.username}
             </a>
           </div>
         </div>
